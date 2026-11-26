@@ -1,0 +1,10 @@
+# Release artifacts
+*.tar.gz
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Editor noise
+*.swp
+*~

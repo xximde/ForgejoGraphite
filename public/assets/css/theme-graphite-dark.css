@@ -1,0 +1,604 @@
+/* Copyright (C) 2026 XXIMDE. SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * Forgejo Graphite - a neutral graphite theme for Forgejo 17.0.0
+ * https://git.xximde.tech/xximde/ForgejoGraphite
+ * Base upstream: forgejo tag v17.0.0 (0d791421f85ca13a63b665053d81ea765fbbc571)
+ * Inherits web_src/css/themes/theme-forgejo-dark.css and re-derives the token
+ * values; only overridden tokens are listed, everything else is inherited.
+ *
+ * Fonts: IBM Plex Sans / IBM Plex Mono, SIL Open Font License 1.1
+ * (variable woff2 subsets served by Google Fonts, see accompanying OFL files)
+ */
+
+@import url("theme-forgejo-dark.css");
+
+/* ---------------------------------------------------------------------------
+ * Local fonts (variable woff2, one file per family+subset covers all weights)
+ * ------------------------------------------------------------------------- */
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-sans-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-sans-cyrillic-ext.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-cyrillic-ext.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+/* ---------------------------------------------------------------------------
+ * Token overrides. The steel ladder is the graphite surface scale; most
+ * semantic tokens in the inherited theme reference var(--steel-N) and are
+ * re-derived automatically. Only direct-hex tokens are restated here.
+ * ------------------------------------------------------------------------- */
+:root {
+  /* fonts - IBM Plex first, upstream stacks as fallback */
+  --fonts-proportional: "IBM Plex Sans", -apple-system, "Segoe UI", system-ui, "Noto Sans", "Noto Sans Hebrew", Roboto, "Helvetica Neue", Arial;
+  --fonts-monospace: "IBM Plex Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace, var(--fonts-emoji);
+
+  /* radii (upstream: 4px / 6px) */
+  --border-radius: 6px;
+  --border-radius-medium: 8px;
+
+  /* graphite ladder (upstream anchors: body #101012, surfaces #161618/#1C1C1F,
+   * interactive #252529, borders #303036, text #EDEDF0/#9696A0) */
+  --steel-900: #0C0C0E;
+  --steel-850: #0F0F11;
+  --steel-800: #101012;
+  --steel-750: #161618;
+  --steel-700: #1C1C1F;
+  --steel-650: #202024;
+  --steel-600: #252529;
+  --steel-550: #2B2B31;
+  --steel-500: #303036;
+  --steel-450: #3A3A41;
+  --steel-400: #46464E;
+  --steel-350: #54545C;
+  --steel-300: #64646E;
+  --steel-250: #7B7B85;
+  --steel-200: #9696A0;
+  --steel-150: #B7B7C0;
+  --steel-100: #EDEDF0;
+
+  /* primary - Linear-like indigo. dark-N = lighter tints, light-N = darker
+   * shades (upstream dark-theme convention). */
+  --color-primary: #5E6AD2;
+  --color-primary-contrast: #ffffff;
+  --color-primary-dark-1: #7079D9;
+  --color-primary-dark-2: #8289DF;
+  --color-primary-dark-3: #969CE8;
+  --color-primary-dark-4: #ABB1F1;
+  --color-primary-light-1: #515CBF;
+  --color-primary-light-2: #454FA6;
+  --color-primary-light-3: #3B448F;
+  --color-primary-light-4: #323A78;
+  --color-primary-light-5: #2A3062;
+  --color-primary-light-6: #22264D;
+  --color-primary-light-7: #1A1D38;
+  --color-primary-alpha-10: #454FA61A;
+  --color-primary-alpha-20: #454FA633;
+  --color-primary-alpha-30: #454FA64D;
+  --color-primary-alpha-40: #454FA666;
+  --color-primary-alpha-50: #454FA680;
+  --color-primary-alpha-60: #454FA699;
+  --color-primary-alpha-70: #454FA6B3;
+  --color-primary-alpha-80: #454FA6CC;
+  --color-primary-alpha-90: #454FA6E6;
+
+  /* secondary: fixed border graphite (upstream maps it to steel-700 which is
+   * too subtle as a border on this palette). Never used as text color. */
+  --color-secondary: #303036;
+  --color-secondary-alpha-10: #3030361A;
+  --color-secondary-alpha-20: #30303633;
+  --color-secondary-alpha-30: #3030364D;
+  --color-secondary-alpha-40: #30303666;
+  --color-secondary-alpha-50: #30303680;
+  --color-secondary-alpha-60: #30303699;
+  --color-secondary-alpha-70: #303036B3;
+  --color-secondary-alpha-80: #303036CC;
+  --color-secondary-alpha-90: #303036E6;
+
+  /* console (actions logs, console files) */
+  --color-console-fg: #EDEDF0;
+  --color-console-fg-subtle: #9696A0;
+  --color-console-bg: #0F0F11;
+  --color-console-border: #303036;
+  --color-console-hover-bg: #FFFFFF12;
+  --color-console-active-bg: #303036;
+  --color-console-menu-bg: #252529;
+  --color-console-menu-border: #303036;
+
+  /* semantic palette: base = solid fills under white text, light = text/badge
+   * accents on dark, dark-N = hover/active fills */
+  --color-red: #A03A3A;
+  --color-orange: #B25E2B;
+  --color-yellow: #9A7B22;
+  --color-olive: #6F7D2E;
+  --color-green: #2F7A47;
+  --color-teal: #2C837C;
+  --color-blue: #3B66B8;
+  --color-violet: #7150B8;
+  --color-purple: #8A4BB5;
+  --color-pink: #AD4678;
+  --color-brown: #8E6A4B;
+  --color-black: #1C1C1F;
+  /* light variants */
+  --color-red-light: #C46464;
+  --color-orange-light: #CC7A45;
+  --color-yellow-light: #C9A437;
+  --color-olive-light: #8FA042;
+  --color-green-light: #4C9E68;
+  --color-teal-light: #45A69E;
+  --color-purple-light: #A468CB;
+  --color-pink-light: #C96A96;
+  --color-brown-light: #AC8565;
+  --color-black-light: #202024;
+  /* dark 1 variants */
+  --color-red-dark-1: #8F3333;
+  --color-orange-dark-1: #9E5427;
+  --color-yellow-dark-1: #8A6E1F;
+  --color-olive-dark-1: #64702A;
+  --color-green-dark-1: #2A6C40;
+  --color-teal-dark-1: #26726C;
+  --color-violet-dark-1: #6447A6;
+  --color-purple-dark-1: #7C43A4;
+  --color-pink-dark-1: #9C3F6C;
+  --color-brown-dark-1: #7D5D43;
+  --color-black-dark-1: #161618;
+  /* dark 2 variants */
+  --color-red-dark-2: #7C2B2B;
+  --color-orange-dark-2: #884821;
+  --color-yellow-dark-2: #755F1B;
+  --color-olive-dark-2: #576125;
+  --color-green-dark-2: #245F38;
+  --color-teal-dark-2: #20625D;
+  --color-violet-dark-2: #563D92;
+  --color-purple-dark-2: #6C3990;
+  --color-pink-dark-2: #88375F;
+  --color-brown-dark-2: #6C5039;
+  --color-black-dark-2: #101012;
+
+  /* ansi (actions console output) */
+  --color-ansi-black: #1C1C1F;
+  --color-ansi-red: #D26A6A;
+  --color-ansi-green: #8FB573;
+  --color-ansi-yellow: #CC9E3B;
+  --color-ansi-blue: #5E93D2;
+  --color-ansi-magenta: #C568A0;
+  --color-ansi-cyan: #4FA39B;
+  --color-ansi-bright-black: #46464E;
+  --color-ansi-bright-red: #DE8383;
+  --color-ansi-bright-green: #A5C98C;
+  --color-ansi-bright-yellow: #E3BC55;
+  --color-ansi-bright-blue: #7CA9E0;
+  --color-ansi-bright-magenta: #D689B4;
+  --color-ansi-bright-cyan: #6BC0B8;
+
+  /* diff */
+  --color-diff-removed-word-bg: #5C2F2F;
+  --color-diff-added-word-bg: #2F5238;
+  --color-diff-removed-row-bg: #312020;
+  --color-diff-moved-row-bg: #302715;
+  --color-diff-added-row-bg: #1E2E23;
+  --color-diff-removed-row-border: #5C2F2F;
+  --color-diff-moved-row-border: #6B5A26;
+  --color-diff-added-row-border: #2F5238;
+
+  /* message / banner colors */
+  --color-error-border: #5C2F2F;
+  --color-error-bg: #2A1D1D;
+  --color-error-bg-active: #3A2424;
+  --color-error-bg-hover: #332121;
+  --color-error-text: #F0DEDE;
+  --color-success-border: #2A4A34;
+  --color-success-bg: #1E2E23;
+  --color-success-text: #BCE0C6;
+  --color-warning-border: #6B5A26;
+  --color-warning-bg: #302818;
+  --color-warning-text: #E3DCA0;
+  --color-info-border: #34446E;
+  --color-info-bg: #232C42;
+
+  /* badges */
+  --color-red-badge: #A84848;
+  --color-red-badge-bg: #A8484822;
+  --color-red-badge-hover-bg: #A8484844;
+  --color-green-badge: #3D8B57;
+  --color-green-badge-bg: #3D8B5722;
+  --color-green-badge-hover-bg: #3D8B5744;
+  --color-yellow-badge: #A98B2D;
+  --color-yellow-badge-bg: #A98B2D22;
+  --color-yellow-badge-hover-bg: #A98B2D44;
+  --color-orange-badge: #B25E2B;
+  --color-orange-badge-bg: #B25E2B22;
+  --color-orange-badge-hover-bg: #B25E2B44;
+
+  /* oklch parameters for derived colors (upstream values tuned darker/muted) */
+  --thin-lightness: 0.70;
+  --regular-chroma: 0.13;
+  --hue-green: 150deg;
+  --hue-red: 25deg;
+  --hue-purple: 300deg;
+  --hue-violet: 285deg;
+  --hue-orange: 45deg;
+  --hue-blue: 255deg;
+  --thin-lightness-highlight: 0.78;
+  --bg-lightness: 0.22;
+  --bg-chroma: 0.04;
+
+  /* direct-hex target tokens that must follow the graphite palette */
+  --color-header-wrapper-transparent: #0F0F1100;
+  --color-expand-button: #2B2B31;
+  --color-highlight-fg: var(--color-primary-dark-2);
+  --color-tooltip-text: #EDEDF0;
+  --color-tooltip-bg: #0C0C0EF2;
+  --color-selection-bg: #5E6AD266;
+  --color-selection-fg: #FFFFFF;
+  --color-indicator-offline: #9696A0;
+  --color-indicator-offline-20: #9696A01A;
+  --color-indicator-idle: #4C9E68;
+  --color-indicator-idle-20: #4C9E681A;
+  --color-indicator-active: #5D85D6;
+  --color-indicator-active-20: #5D85D633;
+}
+
+/* ---------------------------------------------------------------------------
+ * Link contrast: plain links rest on --color-primary, which measures 4.05:1
+ * on #101012 (below AA 4.5:1). Links use the lighter dark-1 (#7079D9,
+ * 4.88:1) and brighten one step on hover. Suppressed/silenced links keep the
+ * upstream inherit() resets because the overrides below have lower or equal
+ * specificity and come later in the cascade.
+ * ------------------------------------------------------------------------- */
+a {
+  color: var(--color-primary-dark-1);
+}
+
+a:hover {
+  color: var(--color-primary-dark-2);
+}
+
+a.muted:hover,
+.muted-links a:hover {
+  color: var(--color-primary-dark-2);
+}
+
+/* ---------------------------------------------------------------------------
+ * Thin neutral scrollbars (upstream ships no scrollbar styling at all)
+ * ------------------------------------------------------------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--steel-500) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--steel-500);
+  border-radius: var(--border-radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--steel-450);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ---------------------------------------------------------------------------
+ * Decorative shadows are replaced by hairline borders. Functional inset ring
+ * shadows (fomantic borders) are untouched.
+ * ------------------------------------------------------------------------- */
+dialog {
+  border: 1px solid var(--color-secondary);
+  box-shadow: none;
+}
+
+:root details.dropdown {
+  --dropdown-box-shadow: none;
+}
+
+/* replaces upstream base.css popover shadow block */
+.ui.dropdown .menu,
+.ui.upward.dropdown > .menu,
+.ui.menu .dropdown.item .menu,
+.ui.selection.active.dropdown .menu,
+.ui.upward.selection.dropdown .menu,
+.ui.selection.active.dropdown:hover .menu,
+.ui.upward.active.selection.dropdown:hover .menu {
+  box-shadow: 0 0 0 1px var(--color-secondary) inset;
+}
+
+.ui.floating.dropdown .menu {
+  box-shadow: 0 0 0 1px var(--color-secondary) inset !important;
+}
+
+.tippy-box[data-theme] {
+  box-shadow: none;
+}
+
+.toastify {
+  border: 1px solid var(--color-secondary);
+  box-shadow: none;
+}
+
+/* neutralize the search panel focus glow (features/codeeditor.css) */
+.cm-panel.fj-search .search-input-group label.focused {
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+/* ---------------------------------------------------------------------------
+ * Radius unification: fomantic legacy components hardcode 0.28571429rem
+ * (4px). Low-specificity overrides only hit the standalone case; attached /
+ * grouped corner rules in fomantic have higher specificity and win.
+ * ------------------------------------------------------------------------- */
+.ui.button {
+  border-radius: var(--border-radius);
+}
+
+.ui.input > input {
+  border-radius: var(--border-radius);
+}
+
+.ui.label {
+  border-radius: var(--border-radius);
+}
+
+.ui.card,
+.ui.cards > .card,
+.ui.segment {
+  border-radius: var(--border-radius);
+}
+
+.ui.dropdown .menu,
+.ui.selection.dropdown {
+  border-radius: var(--border-radius);
+}
+
+.ui.secondary.vertical.menu {
+  border-radius: var(--border-radius) !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * Chroma syntax highlighting - cohesive muted palette on --color-code-bg.
+ * Overrides chroma/dark.css token by token; .err intentionally unstyled
+ * upstream and left alone.
+ * ------------------------------------------------------------------------- */
+.chroma .bp { color: #8FB8D4; } /* NameBuiltinPseudo */
+.chroma .c { color: #6E6E78; } /* Comment */
+.chroma .c1 { color: #6E6E78; } /* CommentSingle */
+.chroma .ch { color: #6E6E78; } /* CommentHashbang */
+.chroma .cm { color: #6E6E78; } /* CommentMultiline */
+.chroma .cp { color: #92B492; } /* CommentPreproc */
+.chroma .cpf { color: #8FB8D4; } /* CommentPreprocFile */
+.chroma .cs { color: #A99BDC; } /* CommentSpecial */
+.chroma .dl { color: #8FB8D4; } /* LiteralStringDelimiter */
+.chroma .gd { color: #E8C8C8; background-color: #4A2B2B; } /* GenericDeleted */
+.chroma .ge { color: #C9C9D1; } /* GenericEmph */
+.chroma .gh { color: #8289DF; } /* GenericHeading */
+.chroma .gi { color: #C8E4CE; background-color: #2C4030; } /* GenericInserted */
+.chroma .go { color: #6E6E78; } /* GenericOutput */
+.chroma .gp { color: #9696A0; } /* GenericPrompt */
+.chroma .gr { color: #D26A6A; } /* GenericError */
+.chroma .gs { color: #EDEDF0; } /* GenericStrong */
+.chroma .gt { color: #D26A6A; } /* GenericTraceback */
+.chroma .gu { color: #8289DF; } /* GenericSubheading */
+.chroma .il { color: #A99BDC; } /* LiteralNumberIntegerLong */
+.chroma .k { color: #8F96E3; } /* Keyword */
+.chroma .kc { color: #7FB0A6; } /* KeywordConstant */
+.chroma .kd { color: #8F96E3; } /* KeywordDeclaration */
+.chroma .kn { color: #8289DF; } /* KeywordNamespace */
+.chroma .kp { color: #7FB0A6; } /* KeywordPseudo */
+.chroma .kr { color: #8F96E3; } /* KeywordReserved */
+.chroma .kt { color: #D293A6; } /* KeywordType */
+.chroma .m { color: #A99BDC; } /* LiteralNumber */
+.chroma .mb { color: #A99BDC; } /* LiteralNumberBin */
+.chroma .mf { color: #A99BDC; } /* LiteralNumberFloat */
+.chroma .mh { color: #A99BDC; } /* LiteralNumberHex */
+.chroma .mi { color: #A99BDC; } /* LiteralNumberInteger */
+.chroma .mo { color: #A99BDC; } /* LiteralNumberOct */
+.chroma .n { color: #C9C9D1; } /* Name */
+.chroma .na { color: #8FB8D4; } /* NameAttribute */
+.chroma .nb { color: #8FB8D4; } /* NameBuiltin */
+.chroma .nc { color: #A99BDC; } /* NameClass */
+.chroma .nd { color: #92B492; } /* NameDecorator */
+.chroma .ne { color: #D293A6; } /* NameException */
+.chroma .nf { color: #8FB8D4; } /* NameFunction */
+.chroma .ni { color: #8FB8D4; } /* NameEntity */
+.chroma .nl { color: #D293A6; } /* NameLabel */
+.chroma .nn { color: #C9C9D1; } /* NameNamespace */
+.chroma .no { color: #7FB0A6; } /* NameConstant */
+.chroma .nt { color: #D293A6; } /* NameTag */
+.chroma .nv { color: #C9C9D1; } /* NameVariable */
+.chroma .nx { color: #B4B4BC; } /* NameOther */
+.chroma .o { color: #8F96E3; } /* Operator */
+.chroma .ow { color: #8F96E3; } /* OperatorWord */
+.chroma .p { color: #A9A9B2; } /* Punctuation */
+.chroma .s { color: #9CC3A4; } /* LiteralString */
+.chroma .s1 { color: #9CC3A4; } /* LiteralStringSingle */
+.chroma .s2 { color: #9CC3A4; } /* LiteralStringDouble */
+.chroma .sa { color: #D293A6; } /* LiteralStringAffix */
+.chroma .sb { color: #9CC3A4; } /* LiteralStringBacktick */
+.chroma .sc { color: #D293A6; } /* LiteralStringChar */
+.chroma .sd { color: #9CC3A4; } /* LiteralStringDoc */
+.chroma .se { color: #8FB8D4; } /* LiteralStringEscape */
+.chroma .sh { color: #9CC3A4; } /* LiteralStringHeredoc */
+.chroma .si { color: #8FB8D4; } /* LiteralStringInterpol */
+.chroma .sr { color: #A292C9; } /* LiteralStringRegex */
+.chroma .ss { color: #7FB0A6; } /* LiteralStringSymbol */
+.chroma .sx { color: #9CC3A4; } /* LiteralStringOther */
+.chroma .vc { color: #8FB8D4; } /* NameVariableClass */
+.chroma .vg { color: #8FB8D4; } /* NameVariableGlobal */
+.chroma .vi { color: #8FB8D4; } /* NameVariableInstance */
+.chroma .w { color: #6E6E78; } /* TextWhitespace */
+
+/* ---------------------------------------------------------------------------
+ * CodeMirror editor (cm-s-default / cm-s-paper) - same palette as chroma.
+ * ------------------------------------------------------------------------- */
+.CodeMirror.cm-s-default .cm-property,
+.CodeMirror.cm-s-paper .cm-property {
+  color: #8FB8D4;
+}
+
+.CodeMirror.cm-s-default .cm-header,
+.CodeMirror.cm-s-paper .cm-header {
+  color: #8289DF;
+}
+
+.CodeMirror.cm-s-default .cm-quote,
+.CodeMirror.cm-s-paper .cm-quote {
+  color: #9CC3A4;
+}
+
+.CodeMirror.cm-s-default .cm-keyword,
+.CodeMirror.cm-s-paper .cm-keyword {
+  color: #8F96E3;
+}
+
+.CodeMirror.cm-s-default .cm-atom,
+.CodeMirror.cm-s-paper .cm-atom {
+  color: #7FB0A6;
+}
+
+.CodeMirror.cm-s-default .cm-number,
+.CodeMirror.cm-s-paper .cm-number {
+  color: #A99BDC;
+}
+
+.CodeMirror.cm-s-default .cm-def,
+.CodeMirror.cm-s-paper .cm-def {
+  color: #8FB8D4;
+}
+
+.CodeMirror.cm-s-default .cm-variable-2,
+.CodeMirror.cm-s-paper .cm-variable-2 {
+  color: #C9C9D1;
+}
+
+.CodeMirror.cm-s-default .cm-variable-3,
+.CodeMirror.cm-s-paper .cm-variable-3 {
+  color: #A99BDC;
+}
+
+.CodeMirror.cm-s-default .cm-comment,
+.CodeMirror.cm-s-paper .cm-comment {
+  color: #6E6E78;
+}
+
+.CodeMirror.cm-s-default .cm-string,
+.CodeMirror.cm-s-paper .cm-string {
+  color: #9CC3A4;
+}
+
+.CodeMirror.cm-s-default .cm-string-2,
+.CodeMirror.cm-s-paper .cm-string-2 {
+  color: #A292C9;
+}
+
+.CodeMirror.cm-s-default .cm-meta,
+.CodeMirror.cm-s-paper .cm-meta,
+.CodeMirror.cm-s-default .cm-qualifier,
+.CodeMirror.cm-s-paper .cm-qualifier {
+  color: #A99BDC;
+}
+
+.CodeMirror.cm-s-default .cm-builtin,
+.CodeMirror.cm-s-paper .cm-builtin {
+  color: #8FB8D4;
+}
+
+.CodeMirror.cm-s-default .cm-bracket,
+.CodeMirror.cm-s-paper .cm-bracket {
+  color: #A9A9B2;
+}
+
+.CodeMirror.cm-s-default .cm-tag,
+.CodeMirror.cm-s-paper .cm-tag {
+  color: #D293A6;
+}
+
+.CodeMirror.cm-s-default .cm-attribute,
+.CodeMirror.cm-s-paper .cm-attribute {
+  color: #7FB0A6;
+}
+
+.CodeMirror.cm-s-default .cm-hr,
+.CodeMirror.cm-s-paper .cm-hr {
+  color: #46464E;
+}
+
+.CodeMirror.cm-s-default .cm-url,
+.CodeMirror.cm-s-paper .cm-url {
+  color: #8FB8D4;
+}
+
+.CodeMirror.cm-s-default .cm-link,
+.CodeMirror.cm-s-paper .cm-link {
+  color: #8FB8D4;
+}
+
+.CodeMirror.cm-s-default .cm-error,
+.CodeMirror.cm-s-paper .cm-error {
+  color: #D26A6A;
+}
