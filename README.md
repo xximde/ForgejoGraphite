@@ -22,8 +22,9 @@ Project home: <https://git.xximde.tech/xximde/ForgejoGraphite>
 - **Locally hosted IBM Plex fonts** — variable woff2 subsets of IBM Plex Sans
   (400–700) and IBM Plex Mono (400–600) for latin, latin-ext, cyrillic and
   cyrillic-ext, served from your own instance. No third-party font CDN.
-- **Forgejo 17.0.0 compatibility** — developed and statically verified
-  against Forgejo v17.0.0. No other version has been tested; no
+- **Forgejo 17.0.2 compatibility** — developed and statically verified
+  against Forgejo v17.0.0 and re-verified against v17.0.2 (the update did
+  not touch any frontend CSS/JS). No other version has been tested; no
   compatibility is claimed for untested releases.
 
 ## Screenshots
@@ -44,15 +45,17 @@ Forgejo loads `/css/index.css` followed by `/css/theme-<name>.css`, so a
 theme file is always applied after the base styles. `theme-graphite-dark.css`
 starts with `@import url("theme-forgejo-dark.css")` and then re-derives the
 design tokens (steel surface ladder, primary ramp, semantic palette, console,
-diff, badges) plus a small set of component adjustments (scrollbars, borders
-instead of decorative shadows, radii, link contrast). Because most semantic
-tokens in the upstream dark theme reference the steel ladder, overriding the
-ladder re-themes the whole UI coherently.
+diff, badges) plus a component design system that aligns the Fomantic legacy
+components with the modern Forgejo modules: unified radii, table/list
+typography, dropdown item metrics, keyboard focus rings and checkbox/switch
+refinements. Because most semantic tokens in the upstream dark theme
+reference the steel ladder, overriding the ladder re-themes the whole UI
+coherently.
 
 The palette was checked with a WCAG contrast script; the main text/surface
-and white-on-fill pairs meet AA (4.5:1). A few intentionally dim pairs
-(syntax-highlighting comments, dim console output) fall below that threshold
-by convention.
+and white-on-fill pairs meet AA (4.5:1). A few intentionally dim or
+conventional pairs (dim console output, white on the yellow fill) fall below
+that threshold by design.
 
 ## License
 

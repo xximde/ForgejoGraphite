@@ -1,7 +1,8 @@
 # Installation
 
-Requirements: Forgejo **17.0.0** — the only version this theme has been
-tested against. You need access to the Forgejo custom directory and
+Requirements: Forgejo **17.0.2** — the newest version this theme has been
+statically verified against (v17.0.0 and v17.0.2; no frontend CSS/JS changed
+between them). You need access to the Forgejo custom directory and
 `app.ini` on the server.
 
 The repository mirrors the Forgejo custom-directory layout, so installing

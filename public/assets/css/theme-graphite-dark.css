@@ -1,8 +1,8 @@
 /* Copyright (C) 2026 XXIMDE. SPDX-License-Identifier: GPL-3.0-or-later
  *
- * Forgejo Graphite - a neutral graphite theme for Forgejo 17.0.0
+ * Forgejo Graphite - a neutral graphite theme for Forgejo 17.0.2
  * https://git.xximde.tech/xximde/ForgejoGraphite
- * Base upstream: forgejo tag v17.0.0 (0d791421f85ca13a63b665053d81ea765fbbc571)
+ * Base upstream: forgejo tag v17.0.2 (eea4b0052f24f5ee986b46c00ebf30bdbbf654cb)
  * Inherits web_src/css/themes/theme-forgejo-dark.css and re-derives the token
  * values; only overridden tokens are listed, everything else is inherited.
  *
@@ -294,6 +294,14 @@
   --color-indicator-idle-20: #4C9E681A;
   --color-indicator-active: #5D85D6;
   --color-indicator-active-20: #5D85D633;
+
+  /* P2 component design tokens. Geometry and typography reuse the upstream
+   * tokens (--border-radius, --border-radius-medium, --font-weight-*,
+   * --button-min-height, --dropdown-item-min-height, --checkbox-size);
+   * only values upstream does not provide are defined here. */
+  --g-focus-ring: var(--color-primary-alpha-40); /* keyboard focus outline */
+  --g-checkbox-radius: 3px; /* 15px boxes with the 6px control radius read as pills */
+  --g-menu-item-height: 34px; /* matches details.dropdown items (fomantic uses 36px) */
 }
 
 /* ---------------------------------------------------------------------------
@@ -352,6 +360,7 @@ a.muted:hover,
  * ------------------------------------------------------------------------- */
 dialog {
   border: 1px solid var(--color-secondary);
+  border-radius: var(--border-radius);
   box-shadow: none;
 }
 
@@ -370,8 +379,10 @@ dialog {
   box-shadow: 0 0 0 1px var(--color-secondary) inset;
 }
 
-.ui.floating.dropdown .menu {
+.ui.floating.dropdown .menu,
+.ui.floating.dropdown > .menu {
   box-shadow: 0 0 0 1px var(--color-secondary) inset !important;
+  border-radius: var(--border-radius) !important;
 }
 
 .tippy-box[data-theme] {
@@ -421,15 +432,232 @@ dialog {
 }
 
 /* ---------------------------------------------------------------------------
+ * P2 component design system. Every rule below was written against the
+ * actual upstream component styles (modules/*.css, fomantic semantic.css);
+ * selectors are replicated at equal specificity so this later-loaded file
+ * wins the cascade, except where noted.
+ * ------------------------------------------------------------------------- */
+
+/* --- Typography ---------------------------------------------------------- */
+/* table headers: normal -> medium for hierarchy (mobile stacked layout keeps
+ * its own higher-specificity normal-weight rule) */
+.ui.table > thead > tr > th {
+  font-weight: var(--font-weight-medium);
+}
+
+/* dialog titles: <header> has no UA weight (unlike h1-h6, which use medium) */
+dialog header {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* --- Focus states --------------------------------------------------------- */
+/* fomantic removes outlines on .ui.button (semantic.css "outline: none"),
+ * leaving keyboard focus invisible; restore a ring matching the modern
+ * .button module (3px outline + z-index to keep it over adjacent elements) */
+.ui.button:focus-visible {
+  outline: 3px solid var(--g-focus-ring);
+  z-index: 20;
+}
+
+/* inputs and selection dropdowns: subtle ring on top of the upstream
+ * border-color focus (form.css). Outline follows the border radius. */
+:is(input, textarea, .ui.input > input, .ui.form input, .ui.form select, .ui.form textarea, .ui.selection.dropdown):focus-visible {
+  outline: 1px solid var(--g-focus-ring);
+}
+
+/* --- Dropdowns and menus -------------------------------------------------- */
+/* fomantic dropdown items (min-height 2.57142857rem = 36px, inline padding
+ * 1.14285714rem = 16px) vs modern details.dropdown items (34px, 0.75rem):
+ * unify on the modern metrics. fomantic declares padding with !important. */
+.ui.dropdown .menu > .item {
+  min-height: var(--g-menu-item-height);
+  padding-inline: 0.75rem !important;
+}
+
+/* active/selected items get the same weight emphasis as details.dropdown */
+.ui.dropdown .menu > .active.item,
+.ui.dropdown .menu > .selected.item {
+  font-weight: var(--font-weight-medium);
+}
+
+/* --- Checkbox, radio, switch ---------------------------------------------- */
+:is(form, .markup) input[type="checkbox"] {
+  border-radius: var(--g-checkbox-radius);
+}
+
+/* toggle knob: decorative depth shadow conflicts with the flat graphite look */
+.ui.toggle.checkbox label::after {
+  box-shadow: none;
+}
+
+/* the real toggle input is visually hidden (opacity 0), so keyboard focus
+ * must be indicated on the track */
+.ui.toggle.checkbox input:focus-visible ~ label::before {
+  box-shadow: 0 0 0 1px var(--g-focus-ring);
+}
+
+/* --- Radius unification, round 2 ------------------------------------------ */
+/* remaining fomantic 0.28571429rem (4px) corners; attached/grouped rules are
+ * replicated exactly so attachments keep their flush corners */
+
+.ui.menu {
+  border-radius: var(--border-radius);
+}
+
+.ui.menu > .item:first-child {
+  border-radius: var(--border-radius) 0 0 var(--border-radius);
+}
+
+.ui.modal {
+  border-radius: var(--border-radius);
+}
+
+.ui.table {
+  border-radius: var(--border-radius);
+}
+
+.ui.table > thead > tr:first-child > th:first-child {
+  border-radius: var(--border-radius) 0 0;
+}
+
+.ui.table > thead > tr:first-child > th:last-child {
+  border-radius: 0 var(--border-radius) 0 0;
+}
+
+.ui.table > thead > tr:first-child > th:only-child {
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.ui.table > tfoot > tr:first-child > th:first-child,
+.ui.table > tfoot > tr:first-child > td:first-child {
+  border-radius: 0 0 0 var(--border-radius);
+}
+
+.ui.table > tfoot > tr:first-child > th:last-child,
+.ui.table > tfoot > tr:first-child > td:last-child {
+  border-radius: 0 0 var(--border-radius) 0;
+}
+
+.ui.table > tfoot > tr:first-child > th:only-child,
+.ui.table > tfoot > tr:first-child > td:only-child {
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+}
+
+.ui.segments,
+.ui.horizontal.segments {
+  border-radius: var(--border-radius);
+}
+
+.ui.segments:not(.horizontal) > .segment:first-child {
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.ui.segments:not(.horizontal) > .segment:last-child {
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+}
+
+.ui.segments:not(.horizontal) > .segment:only-child {
+  border-radius: var(--border-radius);
+}
+
+.ui.segments:not(.horizontal) > .segment:has(~ .tw-hidden) {
+  border-radius: var(--border-radius);
+}
+
+.ui.horizontal.segments > .segment:first-child {
+  border-radius: var(--border-radius) 0 0 var(--border-radius);
+}
+
+.ui.horizontal.segments > .segment:last-child {
+  border-radius: 0 var(--border-radius) var(--border-radius) 0;
+}
+
+.ui.top.attached.header {
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.ui.bottom.attached.header {
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+}
+
+.ui.attached.segment:has(+ .ui[class*="top attached"].header),
+.ui.attached.segment:last-child {
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+}
+
+.ui[class*="bottom attached"].segment,
+.ui[class*="bottom attached"].table {
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+}
+
+.ui.action.input > .dropdown:first-child,
+.ui.action.input > .button:first-child,
+.ui.action.input > .buttons:first-child > .button {
+  border-radius: var(--border-radius) 0 0 var(--border-radius);
+}
+
+.ui.action.input > .dropdown:last-child,
+.ui.action.input > .button:last-child,
+.ui.action.input > .buttons:last-child > .button {
+  border-radius: 0 var(--border-radius) var(--border-radius) 0;
+}
+
+/* tabular active corners: fomantic declares them with !important; keep them
+ * coherent with the 6px control radius (upstream: 0.28571429rem) */
+.ui.tabular.menu .active.item {
+  border-radius: var(--border-radius) var(--border-radius) 0 0 !important;
+}
+
+.ui.bottom.tabular.menu .active.item {
+  border-radius: 0 0 var(--border-radius) var(--border-radius) !important;
+}
+
+.ui.vertical.tabular.menu .active.item {
+  border-radius: var(--border-radius) 0 0 var(--border-radius) !important;
+}
+
+.ui.vertical.right.tabular.menu .active.item {
+  border-radius: 0 var(--border-radius) var(--border-radius) 0 !important;
+}
+
+/* selection/upward dropdown and dropdown submenu corners: same !important
+ * overrides as tabular above (connected corners stay flush) */
+.ui.active.empty.selection.dropdown {
+  border-radius: var(--border-radius) !important;
+}
+
+.ui.simple.upward.active.dropdown,
+.ui.simple.upward.dropdown:hover {
+  border-radius: var(--border-radius) var(--border-radius) 0 0 !important;
+}
+
+.ui.active.upward.selection.dropdown,
+.ui.upward.selection.dropdown.visible {
+  border-radius: 0 0 var(--border-radius) var(--border-radius) !important;
+}
+
+.ui.dropdown .menu .menu,
+.ui.dropdown .right.menu > .menu,
+.ui.dropdown .menu .right.menu,
+.ui.dropdown > .left.menu .menu,
+.ui.dropdown .menu .left.menu {
+  border-radius: var(--border-radius) !important;
+}
+
+.ui.secondary.vertical.menu > .item {
+  border-radius: var(--border-radius) !important;
+}
+
+/* ---------------------------------------------------------------------------
  * Chroma syntax highlighting - cohesive muted palette on --color-code-bg.
  * Overrides chroma/dark.css token by token; .err intentionally unstyled
  * upstream and left alone.
  * ------------------------------------------------------------------------- */
 .chroma .bp { color: #8FB8D4; } /* NameBuiltinPseudo */
-.chroma .c { color: #6E6E78; } /* Comment */
-.chroma .c1 { color: #6E6E78; } /* CommentSingle */
-.chroma .ch { color: #6E6E78; } /* CommentHashbang */
-.chroma .cm { color: #6E6E78; } /* CommentMultiline */
+.chroma .c { color: #82828E; } /* Comment */
+.chroma .c1 { color: #82828E; } /* CommentSingle */
+.chroma .ch { color: #82828E; } /* CommentHashbang */
+.chroma .cm { color: #82828E; } /* CommentMultiline */
 .chroma .cp { color: #92B492; } /* CommentPreproc */
 .chroma .cpf { color: #8FB8D4; } /* CommentPreprocFile */
 .chroma .cs { color: #A99BDC; } /* CommentSpecial */
@@ -438,7 +666,7 @@ dialog {
 .chroma .ge { color: #C9C9D1; } /* GenericEmph */
 .chroma .gh { color: #8289DF; } /* GenericHeading */
 .chroma .gi { color: #C8E4CE; background-color: #2C4030; } /* GenericInserted */
-.chroma .go { color: #6E6E78; } /* GenericOutput */
+.chroma .go { color: #82828E; } /* GenericOutput */
 .chroma .gp { color: #9696A0; } /* GenericPrompt */
 .chroma .gr { color: #D26A6A; } /* GenericError */
 .chroma .gs { color: #EDEDF0; } /* GenericStrong */
@@ -491,7 +719,7 @@ dialog {
 .chroma .vc { color: #8FB8D4; } /* NameVariableClass */
 .chroma .vg { color: #8FB8D4; } /* NameVariableGlobal */
 .chroma .vi { color: #8FB8D4; } /* NameVariableInstance */
-.chroma .w { color: #6E6E78; } /* TextWhitespace */
+.chroma .w { color: #82828E; } /* TextWhitespace */
 
 /* ---------------------------------------------------------------------------
  * CodeMirror editor (cm-s-default / cm-s-paper) - same palette as chroma.
@@ -543,7 +771,7 @@ dialog {
 
 .CodeMirror.cm-s-default .cm-comment,
 .CodeMirror.cm-s-paper .cm-comment {
-  color: #6E6E78;
+  color: #82828E;
 }
 
 .CodeMirror.cm-s-default .cm-string,
