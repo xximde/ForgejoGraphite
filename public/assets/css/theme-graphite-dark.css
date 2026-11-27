@@ -1,6 +1,6 @@
 /* Copyright (C) 2026 XXIMDE. SPDX-License-Identifier: GPL-3.0-or-later
  *
- * Forgejo Graphite - a neutral graphite theme for Forgejo 17.0.2
+ * Forgejo Graphite - a cool graphite theme for Forgejo 17.0.2
  * https://git.xximde.tech/xximde/ForgejoGraphite
  * Base upstream: forgejo tag v17.0.2 (eea4b0052f24f5ee986b46c00ebf30bdbbf654cb)
  * Inherits web_src/css/themes/theme-forgejo-dark.css and re-derives the token
@@ -94,123 +94,138 @@
   --border-radius: 6px;
   --border-radius-medium: 8px;
 
-  /* graphite ladder (upstream anchors: body #101012, surfaces #161618/#1C1C1F,
-   * interactive #252529, borders #303036, text #EDEDF0/#9696A0) */
-  --steel-900: #0C0C0E;
-  --steel-850: #0F0F11;
-  --steel-800: #101012;
-  --steel-750: #161618;
+  /* graphite ladder - neutral graphite surfaces (no hue cast). Elevation =
+   * lighter: chrome (nav/footer) is deepest, the page sits mid-scale, boxes
+   * and controls rise above it. Each step stays clearly distinguishable. */
+  --steel-900: #0D0D0F;
+  --steel-850: #101013;
+  --steel-800: #131315;
+  --steel-750: #17171A;
   --steel-700: #1C1C1F;
-  --steel-650: #202024;
-  --steel-600: #252529;
-  --steel-550: #2B2B31;
-  --steel-500: #303036;
-  --steel-450: #3A3A41;
-  --steel-400: #46464E;
-  --steel-350: #54545C;
-  --steel-300: #64646E;
-  --steel-250: #7B7B85;
-  --steel-200: #9696A0;
-  --steel-150: #B7B7C0;
-  --steel-100: #EDEDF0;
+  --steel-650: #212123;
+  --steel-600: #262629;
+  --steel-550: #2B2B2F;
+  --steel-500: #303034;
+  --steel-450: #3A3A3F;
+  --steel-400: #454549;
+  --steel-350: #525257;
+  --steel-300: #616167;
+  --steel-250: #77777D;
+  --steel-200: #90909A;
+  --steel-150: #AFAFB7;
+  --steel-100: #E4E4E8;
 
-  /* primary - Linear-like indigo. dark-N = lighter tints, light-N = darker
-   * shades (upstream dark-theme convention). */
-  --color-primary: #5E6AD2;
-  --color-primary-contrast: #ffffff;
-  --color-primary-dark-1: #7079D9;
-  --color-primary-dark-2: #8289DF;
-  --color-primary-dark-3: #969CE8;
-  --color-primary-dark-4: #ABB1F1;
-  --color-primary-light-1: #515CBF;
-  --color-primary-light-2: #454FA6;
-  --color-primary-light-3: #3B448F;
-  --color-primary-light-4: #323A78;
-  --color-primary-light-5: #2A3062;
-  --color-primary-light-6: #22264D;
-  --color-primary-light-7: #1A1D38;
-  --color-primary-alpha-10: #454FA61A;
-  --color-primary-alpha-20: #454FA633;
-  --color-primary-alpha-30: #454FA64D;
-  --color-primary-alpha-40: #454FA666;
-  --color-primary-alpha-50: #454FA680;
-  --color-primary-alpha-60: #454FA699;
-  --color-primary-alpha-70: #454FA6B3;
-  --color-primary-alpha-80: #454FA6CC;
-  --color-primary-alpha-90: #454FA6E6;
+  /* primary - burnished bronze. dark-N = lighter tints, light-N = darker
+   * shades (upstream dark-theme convention). Links read dark-2 (8:1+ on the
+   * body); solid fills keep dark contrast text at ~6:1. */
+  --color-primary: #B08D57;
+  --color-primary-contrast: #141416;
+  --color-primary-dark-1: #BC9C70;
+  --color-primary-dark-2: #C6A983;
+  --color-primary-dark-3: #D1B797;
+  --color-primary-dark-4: #DCC5AB;
+  --color-primary-light-1: #A47E4C;
+  --color-primary-light-2: #967044;
+  --color-primary-light-3: #87623C;
+  --color-primary-light-4: #785535;
+  --color-primary-light-5: #69482D;
+  --color-primary-light-6: #5A3C26;
+  --color-primary-light-7: #4B301F;
+  --color-primary-alpha-10: #9670441A;
+  --color-primary-alpha-20: #96704433;
+  --color-primary-alpha-30: #9670444D;
+  --color-primary-alpha-40: #96704466;
+  --color-primary-alpha-50: #96704480;
+  --color-primary-alpha-60: #96704499;
+  --color-primary-alpha-70: #967044B3;
+  --color-primary-alpha-80: #967044CC;
+  --color-primary-alpha-90: #967044E6;
 
-  /* secondary: fixed border graphite (upstream maps it to steel-700 which is
-   * too subtle as a border on this palette). Never used as text color. */
-  --color-secondary: #303036;
-  --color-secondary-alpha-10: #3030361A;
-  --color-secondary-alpha-20: #30303633;
-  --color-secondary-alpha-30: #3030364D;
-  --color-secondary-alpha-40: #30303666;
-  --color-secondary-alpha-50: #30303680;
-  --color-secondary-alpha-60: #30303699;
-  --color-secondary-alpha-70: #303036B3;
-  --color-secondary-alpha-80: #303036CC;
-  --color-secondary-alpha-90: #303036E6;
+  /* secondary: structural hairline. Softer than v1 (1.45:1 over the body
+   * instead of 2:1) so borders organize without shouting. Never used as a
+   * text color. */
+  --color-secondary: #2B2B2F;
+  --color-secondary-alpha-10: #2B2B2F1A;
+  --color-secondary-alpha-20: #2B2B2F33;
+  --color-secondary-alpha-30: #2B2B2F4D;
+  --color-secondary-alpha-40: #2B2B2F66;
+  --color-secondary-alpha-50: #2B2B2F80;
+  --color-secondary-alpha-60: #2B2B2F99;
+  --color-secondary-alpha-70: #2B2B2FB3;
+  --color-secondary-alpha-80: #2B2B2FCC;
+  --color-secondary-alpha-90: #2B2B2FE6;
+
+  /* surface-state ladder: the four states now sit on distinct rungs
+   * (upstream maps button/hover to the same steel-600 rung, which made
+   * button hover invisible). Inputs keep the steel-650 rung. */
+  --color-button: var(--steel-650);
+  --color-hover: var(--steel-600);
+  --color-active: var(--steel-600);
+  --color-nav-hover-bg: var(--steel-650);
+  --color-light-border: #FFFFFF1C;
 
   /* console (actions logs, console files) */
-  --color-console-fg: #EDEDF0;
-  --color-console-fg-subtle: #9696A0;
-  --color-console-bg: #0F0F11;
-  --color-console-border: #303036;
+  --color-console-fg: #E4E4E8;
+  --color-console-fg-subtle: #90909A;
+  --color-console-bg: #101013;
+  --color-console-border: #303034;
   --color-console-hover-bg: #FFFFFF12;
-  --color-console-active-bg: #303036;
-  --color-console-menu-bg: #252529;
-  --color-console-menu-border: #303036;
+  --color-console-active-bg: #303034;
+  --color-console-menu-bg: #262629;
+  --color-console-menu-border: #303034;
 
-  /* semantic palette: base = solid fills under white text, light = text/badge
-   * accents on dark, dark-N = hover/active fills */
-  --color-red: #A03A3A;
+  /* semantic palette: muted accents on neutral graphite. base = solid fills
+   * under light text, light = text/badge accents on dark, dark-N =
+   * hover/active fills */
+  --color-red: #A04350;
   --color-orange: #B25E2B;
-  --color-yellow: #9A7B22;
+  --color-yellow: #8A6E1F;
   --color-olive: #6F7D2E;
-  --color-green: #2F7A47;
-  --color-teal: #2C837C;
-  --color-blue: #3B66B8;
-  --color-violet: #7150B8;
-  --color-purple: #8A4BB5;
-  --color-pink: #AD4678;
+  --color-green: #4E6B48;
+  --color-teal: #35796F;
+  --color-blue: #56789A;
+  --color-violet: #7B6394;
+  --color-purple: #85689D;
+  --color-pink: #9C5B77;
   --color-brown: #8E6A4B;
   --color-black: #1C1C1F;
   /* light variants */
-  --color-red-light: #C46464;
+  --color-red-light: #C47881;
   --color-orange-light: #CC7A45;
   --color-yellow-light: #C9A437;
   --color-olive-light: #8FA042;
-  --color-green-light: #4C9E68;
-  --color-teal-light: #45A69E;
-  --color-purple-light: #A468CB;
-  --color-pink-light: #C96A96;
+  --color-green-light: #7E9970;
+  --color-teal-light: #4E9C92;
+  --color-purple-light: #A98DBF;
+  --color-pink-light: #C084A0;
   --color-brown-light: #AC8565;
-  --color-black-light: #202024;
+  --color-black-light: #212123;
   /* dark 1 variants */
-  --color-red-dark-1: #8F3333;
+  --color-red-dark-1: #8E3A45;
   --color-orange-dark-1: #9E5427;
-  --color-yellow-dark-1: #8A6E1F;
+  --color-yellow-dark-1: #7A611B;
   --color-olive-dark-1: #64702A;
-  --color-green-dark-1: #2A6C40;
-  --color-teal-dark-1: #26726C;
-  --color-violet-dark-1: #6447A6;
-  --color-purple-dark-1: #7C43A4;
-  --color-pink-dark-1: #9C3F6C;
+  --color-green-dark-1: #445E3F;
+  --color-teal-dark-1: #2E6B62;
+  --color-blue-dark-1: #4A6A88;
+  --color-violet-dark-1: #6C567F;
+  --color-purple-dark-1: #775B8E;
+  --color-pink-dark-1: #8A516C;
   --color-brown-dark-1: #7D5D43;
-  --color-black-dark-1: #161618;
+  --color-black-dark-1: #17171A;
   /* dark 2 variants */
-  --color-red-dark-2: #7C2B2B;
+  --color-red-dark-2: #7C313B;
   --color-orange-dark-2: #884821;
-  --color-yellow-dark-2: #755F1B;
+  --color-yellow-dark-2: #6B5517;
   --color-olive-dark-2: #576125;
-  --color-green-dark-2: #245F38;
-  --color-teal-dark-2: #20625D;
-  --color-violet-dark-2: #563D92;
-  --color-purple-dark-2: #6C3990;
-  --color-pink-dark-2: #88375F;
+  --color-green-dark-2: #3A5136;
+  --color-teal-dark-2: #285D56;
+  --color-blue-dark-2: #3E5C76;
+  --color-violet-dark-2: #5D4970;
+  --color-purple-dark-2: #684F7B;
+  --color-pink-dark-2: #77475E;
   --color-brown-dark-2: #6C5039;
-  --color-black-dark-2: #101012;
+  --color-black-dark-2: #131315;
 
   /* ansi (actions console output) */
   --color-ansi-black: #1C1C1F;
@@ -220,7 +235,7 @@
   --color-ansi-blue: #5E93D2;
   --color-ansi-magenta: #C568A0;
   --color-ansi-cyan: #4FA39B;
-  --color-ansi-bright-black: #46464E;
+  --color-ansi-bright-black: #454549;
   --color-ansi-bright-red: #DE8383;
   --color-ansi-bright-green: #A5C98C;
   --color-ansi-bright-yellow: #E3BC55;
@@ -229,99 +244,103 @@
   --color-ansi-bright-cyan: #6BC0B8;
 
   /* diff */
-  --color-diff-removed-word-bg: #5C2F2F;
-  --color-diff-added-word-bg: #2F5238;
-  --color-diff-removed-row-bg: #312020;
-  --color-diff-moved-row-bg: #302715;
-  --color-diff-added-row-bg: #1E2E23;
-  --color-diff-removed-row-border: #5C2F2F;
+  --color-diff-removed-word-bg: #61333C;
+  --color-diff-added-word-bg: #33513C;
+  --color-diff-removed-row-bg: #312023;
+  --color-diff-moved-row-bg: #30281A;
+  --color-diff-added-row-bg: #1F3026;
+  --color-diff-removed-row-border: #61333C;
   --color-diff-moved-row-border: #6B5A26;
-  --color-diff-added-row-border: #2F5238;
+  --color-diff-added-row-border: #33513C;
 
   /* message / banner colors */
-  --color-error-border: #5C2F2F;
-  --color-error-bg: #2A1D1D;
-  --color-error-bg-active: #3A2424;
-  --color-error-bg-hover: #332121;
-  --color-error-text: #F0DEDE;
-  --color-success-border: #2A4A34;
-  --color-success-bg: #1E2E23;
-  --color-success-text: #BCE0C6;
+  --color-error-border: #61333C;
+  --color-error-bg: #2E2022;
+  --color-error-bg-active: #3D272A;
+  --color-error-bg-hover: #362326;
+  --color-error-text: #F0DEDF;
+  --color-success-border: #3F5539;
+  --color-success-bg: #222E20;
+  --color-success-text: #C2DCBA;
   --color-warning-border: #6B5A26;
   --color-warning-bg: #302818;
   --color-warning-text: #E3DCA0;
-  --color-info-border: #34446E;
-  --color-info-bg: #232C42;
+  --color-info-border: #3A5570;
+  --color-info-bg: #25333E;
 
   /* badges */
-  --color-red-badge: #A84848;
-  --color-red-badge-bg: #A8484822;
-  --color-red-badge-hover-bg: #A8484844;
-  --color-green-badge: #3D8B57;
-  --color-green-badge-bg: #3D8B5722;
-  --color-green-badge-hover-bg: #3D8B5744;
+  --color-red-badge: #CB6F7B;
+  --color-red-badge-bg: #CB6F7B22;
+  --color-red-badge-hover-bg: #CB6F7B44;
+  --color-green-badge: #7E9970;
+  --color-green-badge-bg: #7E997022;
+  --color-green-badge-hover-bg: #7E997044;
   --color-yellow-badge: #A98B2D;
   --color-yellow-badge-bg: #A98B2D22;
   --color-yellow-badge-hover-bg: #A98B2D44;
-  --color-orange-badge: #B25E2B;
-  --color-orange-badge-bg: #B25E2B22;
-  --color-orange-badge-hover-bg: #B25E2B44;
+  --color-orange-badge: #C77E4F;
+  --color-orange-badge-bg: #C77E4F22;
+  --color-orange-badge-hover-bg: #C77E4F44;
 
-  /* oklch parameters for derived colors (upstream values tuned darker/muted) */
+  /* oklch parameters for derived colors (upstream values tuned darker/muted;
+   * background chroma near zero - no hue cast on derived surfaces) */
   --thin-lightness: 0.70;
-  --regular-chroma: 0.13;
-  --hue-green: 150deg;
-  --hue-red: 25deg;
-  --hue-purple: 300deg;
-  --hue-violet: 285deg;
-  --hue-orange: 45deg;
-  --hue-blue: 255deg;
+  --regular-chroma: 0.10;
+  --hue-green: 145deg;
+  --hue-red: 20deg;
+  --hue-purple: 310deg;
+  --hue-violet: 295deg;
+  --hue-orange: 55deg;
+  --hue-blue: 230deg;
   --thin-lightness-highlight: 0.78;
   --bg-lightness: 0.22;
-  --bg-chroma: 0.04;
+  --bg-chroma: 0.012;
 
   /* direct-hex target tokens that must follow the graphite palette */
-  --color-header-wrapper-transparent: #0F0F1100;
-  --color-expand-button: #2B2B31;
+  --color-header-wrapper-transparent: #10101300;
+  --color-expand-button: #2B2B2F;
   --color-highlight-fg: var(--color-primary-dark-2);
-  --color-tooltip-text: #EDEDF0;
-  --color-tooltip-bg: #0C0C0EF2;
-  --color-selection-bg: #5E6AD266;
+  --color-tooltip-text: #E4E4E8;
+  --color-tooltip-bg: #0D0D0FF2;
+  --color-selection-bg: #B08D5766;
   --color-selection-fg: #FFFFFF;
-  --color-indicator-offline: #9696A0;
-  --color-indicator-offline-20: #9696A01A;
-  --color-indicator-idle: #4C9E68;
-  --color-indicator-idle-20: #4C9E681A;
-  --color-indicator-active: #5D85D6;
-  --color-indicator-active-20: #5D85D633;
+  /* pattern colors for image diff */
+  --checkerboard-color-1: #454549;
+  --checkerboard-color-2: #2F2F33;
+  --color-indicator-offline: #90909A;
+  --color-indicator-offline-20: #90909A1A;
+  --color-indicator-idle: #7E9970;
+  --color-indicator-idle-20: #7E99701A;
+  --color-indicator-active: #6E92B4;
+  --color-indicator-active-20: #6E92B433;
 
-  /* P2 component design tokens. Geometry and typography reuse the upstream
+  /* component design tokens. Geometry and typography reuse the upstream
    * tokens (--border-radius, --border-radius-medium, --font-weight-*,
    * --button-min-height, --dropdown-item-min-height, --checkbox-size);
    * only values upstream does not provide are defined here. */
-  --g-focus-ring: var(--color-primary-alpha-40); /* keyboard focus outline */
+  --g-focus-ring: var(--color-primary); /* keyboard focus outline: ~6:1 over the body (WCAG 1.4.11) */
   --g-checkbox-radius: 3px; /* 15px boxes with the 6px control radius read as pills */
   --g-menu-item-height: 34px; /* matches details.dropdown items (fomantic uses 36px) */
 }
 
 /* ---------------------------------------------------------------------------
- * Link contrast: plain links rest on --color-primary, which measures 4.05:1
- * on #101012 (below AA 4.5:1). Links use the lighter dark-1 (#7079D9,
- * 4.88:1) and brighten one step on hover. Suppressed/silenced links keep the
+ * Link contrast: plain links rest on --color-primary, which measures ~6:1
+ * on the body (passes AA). Links use the lighter dark-2 tint (#C6A983,
+ * ~8.3:1) and brighten one step on hover. Suppressed/silenced links keep the
  * upstream inherit() resets because the overrides below have lower or equal
  * specificity and come later in the cascade.
  * ------------------------------------------------------------------------- */
 a {
-  color: var(--color-primary-dark-1);
+  color: var(--color-primary-dark-2);
 }
 
 a:hover {
-  color: var(--color-primary-dark-2);
+  color: var(--color-primary-dark-3);
 }
 
 a.muted:hover,
 .muted-links a:hover {
-  color: var(--color-primary-dark-2);
+  color: var(--color-primary-dark-3);
 }
 
 /* ---------------------------------------------------------------------------
@@ -355,11 +374,12 @@ a.muted:hover,
 }
 
 /* ---------------------------------------------------------------------------
- * Decorative shadows are replaced by hairline borders. Functional inset ring
- * shadows (fomantic borders) are untouched.
+ * Floating surfaces get white-alpha hairlines instead of decorative shadows;
+ * in-page structure keeps the graphite secondary hairline. Functional inset
+ * ring shadows (fomantic borders) are untouched.
  * ------------------------------------------------------------------------- */
 dialog {
-  border: 1px solid var(--color-secondary);
+  border: 1px solid var(--color-light-border);
   border-radius: var(--border-radius);
   box-shadow: none;
 }
@@ -376,12 +396,12 @@ dialog {
 .ui.upward.selection.dropdown .menu,
 .ui.selection.active.dropdown:hover .menu,
 .ui.upward.active.selection.dropdown:hover .menu {
-  box-shadow: 0 0 0 1px var(--color-secondary) inset;
+  box-shadow: 0 0 0 1px var(--color-light-border) inset;
 }
 
 .ui.floating.dropdown .menu,
 .ui.floating.dropdown > .menu {
-  box-shadow: 0 0 0 1px var(--color-secondary) inset !important;
+  box-shadow: 0 0 0 1px var(--color-light-border) inset !important;
   border-radius: var(--border-radius) !important;
 }
 
@@ -390,7 +410,7 @@ dialog {
 }
 
 .toastify {
-  border: 1px solid var(--color-secondary);
+  border: 1px solid var(--color-light-border);
   box-shadow: none;
 }
 
@@ -432,10 +452,10 @@ dialog {
 }
 
 /* ---------------------------------------------------------------------------
- * P2 component design system. Every rule below was written against the
- * actual upstream component styles (modules/*.css, fomantic semantic.css);
- * selectors are replicated at equal specificity so this later-loaded file
- * wins the cascade, except where noted.
+ * Component design system. Every rule below was written against the actual
+ * upstream component styles (modules/*.css, fomantic semantic.css); selectors
+ * are replicated at equal specificity so this later-loaded file wins the
+ * cascade, except where noted.
  * ------------------------------------------------------------------------- */
 
 /* --- Typography ---------------------------------------------------------- */
@@ -453,10 +473,19 @@ dialog header {
 /* --- Focus states --------------------------------------------------------- */
 /* fomantic removes outlines on .ui.button (semantic.css "outline: none"),
  * leaving keyboard focus invisible; restore a ring matching the modern
- * .button module (3px outline + z-index to keep it over adjacent elements) */
+ * .button module (3px outline + z-index to keep it over adjacent elements).
+ * The solid indigo ring sits 1px off the control so it never blends into
+ * button fills. */
 .ui.button:focus-visible {
   outline: 3px solid var(--g-focus-ring);
+  outline-offset: 1px;
   z-index: 20;
+}
+
+/* on indigo fills the indigo ring would vanish; switch to a lighter tint */
+.ui.primary.button:focus-visible,
+.ui.primary.buttons .button:focus-visible {
+  outline-color: var(--color-primary-dark-2);
 }
 
 /* inputs and selection dropdowns: subtle ring on top of the upstream
@@ -649,59 +678,141 @@ dialog header {
 }
 
 /* ---------------------------------------------------------------------------
+ * P3 visual design. Component-level restyling of the highest-traffic chrome:
+ * global navbar, repo header tabs, topic chips and the repository summary.
+ * All selectors replicate upstream specificity (checked against base.css,
+ * modules/navbar.css, repo.css and fomantic semantic.css).
+ * ------------------------------------------------------------------------- */
+
+/* --- Global navbar -------------------------------------------------------- */
+/* rounded items so hover/active pills read as chips instead of full-height
+ * blocks; the active destination gets a quiet indigo tint (ID specificity
+ * beats base.css ".ui.secondary.menu .active.item") */
+#navbar .item {
+  border-radius: var(--border-radius);
+}
+
+#navbar .item.active {
+  background: var(--color-primary-alpha-20);
+}
+
+/* the counter borrows the nav background as its text color upstream; on the
+ * deeper nav that drops to ~3.6:1, so give it the primary contrast color */
+#navbar a.item .notification_count {
+  color: var(--color-primary-contrast);
+}
+
+/* --- Repository / profile tabs -------------------------------------------- */
+/* fomantic paints the active pointing underline with currentColor; switch it
+ * to the indigo accent so the selected tab is scannable at a glance (both
+ * plain and :hover variants - the hover one is declared more specifically
+ * upstream) */
+.ui.secondary.pointing.menu .active.item,
+.ui.secondary.pointing.menu .active.item:hover {
+  border-color: var(--color-primary);
+}
+
+.ui.secondary.vertical.pointing.menu .active.item {
+  border-color: var(--color-primary);
+}
+
+/* --- Repository topics ----------------------------------------------------- */
+/* labels pick up the neutral chip look from --color-label-bg; add an accent
+ * hover so chips feel interactive without a permanent tint */
+.repo-topics .repo-topic:hover {
+  background: var(--color-primary-alpha-30);
+  color: var(--color-primary-dark-2);
+}
+
+/* --- Repository summary ---------------------------------------------------- */
+/* the commits/branches/tags strip: upstream paints the active item with
+ * --color-secondary, which is now a near-invisible hairline on the segment;
+ * use the hover/active surface level instead */
+.repository .repository-summary .item.active {
+  background: var(--color-hover);
+}
+
+.repository .repository-summary .item:hover {
+  background: var(--color-hover);
+}
+
+/* --- Repository header composition ---------------------------------------- */
+/* upstream: .secondary-nav padding-top 12px, .repo-header margin-bottom 4px,
+ * flex-item-title 16px - the title row reads cramped against the navbar and
+ * the tab strip. Geometry is fixed on the parent containers only */
+.repository .secondary-nav {
+  padding-top: 16px;
+}
+
+.repo-header {
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.repo-header .flex-item-title {
+  font-size: 18px;
+}
+
+/* even, slightly airier spacing between the RSS / Watch / Star / Fork groups
+ * (upstream .button-row gap is var(--button-spacing) = 0.33rem) */
+.repo-buttons {
+  gap: 8px;
+}
+
+/* ---------------------------------------------------------------------------
  * Chroma syntax highlighting - cohesive muted palette on --color-code-bg.
  * Overrides chroma/dark.css token by token; .err intentionally unstyled
  * upstream and left alone.
  * ------------------------------------------------------------------------- */
-.chroma .bp { color: #8FB8D4; } /* NameBuiltinPseudo */
+.chroma .bp { color: #8CA9C4; } /* NameBuiltinPseudo */
 .chroma .c { color: #82828E; } /* Comment */
 .chroma .c1 { color: #82828E; } /* CommentSingle */
 .chroma .ch { color: #82828E; } /* CommentHashbang */
 .chroma .cm { color: #82828E; } /* CommentMultiline */
 .chroma .cp { color: #92B492; } /* CommentPreproc */
-.chroma .cpf { color: #8FB8D4; } /* CommentPreprocFile */
-.chroma .cs { color: #A99BDC; } /* CommentSpecial */
-.chroma .dl { color: #8FB8D4; } /* LiteralStringDelimiter */
-.chroma .gd { color: #E8C8C8; background-color: #4A2B2B; } /* GenericDeleted */
+.chroma .cpf { color: #8CA9C4; } /* CommentPreprocFile */
+.chroma .cs { color: #A594C6; } /* CommentSpecial */
+.chroma .dl { color: #8CA9C4; } /* LiteralStringDelimiter */
+.chroma .gd { color: #E8C6C9; background-color: #4A2A30; } /* GenericDeleted */
 .chroma .ge { color: #C9C9D1; } /* GenericEmph */
-.chroma .gh { color: #8289DF; } /* GenericHeading */
-.chroma .gi { color: #C8E4CE; background-color: #2C4030; } /* GenericInserted */
+.chroma .gh { color: #8F7FB4; } /* GenericHeading */
+.chroma .gi { color: #C8E2CC; background-color: #2C3D2E; } /* GenericInserted */
 .chroma .go { color: #82828E; } /* GenericOutput */
-.chroma .gp { color: #9696A0; } /* GenericPrompt */
+.chroma .gp { color: #90909A; } /* GenericPrompt */
 .chroma .gr { color: #D26A6A; } /* GenericError */
-.chroma .gs { color: #EDEDF0; } /* GenericStrong */
+.chroma .gs { color: #E4E4E8; } /* GenericStrong */
 .chroma .gt { color: #D26A6A; } /* GenericTraceback */
-.chroma .gu { color: #8289DF; } /* GenericSubheading */
-.chroma .il { color: #A99BDC; } /* LiteralNumberIntegerLong */
-.chroma .k { color: #8F96E3; } /* Keyword */
+.chroma .gu { color: #8F7FB4; } /* GenericSubheading */
+.chroma .il { color: #C2A578; } /* LiteralNumberIntegerLong */
+.chroma .k { color: #A594C6; } /* Keyword */
 .chroma .kc { color: #7FB0A6; } /* KeywordConstant */
-.chroma .kd { color: #8F96E3; } /* KeywordDeclaration */
-.chroma .kn { color: #8289DF; } /* KeywordNamespace */
+.chroma .kd { color: #A594C6; } /* KeywordDeclaration */
+.chroma .kn { color: #8F7FB4; } /* KeywordNamespace */
 .chroma .kp { color: #7FB0A6; } /* KeywordPseudo */
-.chroma .kr { color: #8F96E3; } /* KeywordReserved */
+.chroma .kr { color: #A594C6; } /* KeywordReserved */
 .chroma .kt { color: #D293A6; } /* KeywordType */
-.chroma .m { color: #A99BDC; } /* LiteralNumber */
-.chroma .mb { color: #A99BDC; } /* LiteralNumberBin */
-.chroma .mf { color: #A99BDC; } /* LiteralNumberFloat */
-.chroma .mh { color: #A99BDC; } /* LiteralNumberHex */
-.chroma .mi { color: #A99BDC; } /* LiteralNumberInteger */
-.chroma .mo { color: #A99BDC; } /* LiteralNumberOct */
+.chroma .m { color: #C2A578; } /* LiteralNumber */
+.chroma .mb { color: #C2A578; } /* LiteralNumberBin */
+.chroma .mf { color: #C2A578; } /* LiteralNumberFloat */
+.chroma .mh { color: #C2A578; } /* LiteralNumberHex */
+.chroma .mi { color: #C2A578; } /* LiteralNumberInteger */
+.chroma .mo { color: #C2A578; } /* LiteralNumberOct */
 .chroma .n { color: #C9C9D1; } /* Name */
-.chroma .na { color: #8FB8D4; } /* NameAttribute */
-.chroma .nb { color: #8FB8D4; } /* NameBuiltin */
-.chroma .nc { color: #A99BDC; } /* NameClass */
+.chroma .na { color: #8CA9C4; } /* NameAttribute */
+.chroma .nb { color: #8CA9C4; } /* NameBuiltin */
+.chroma .nc { color: #A594C6; } /* NameClass */
 .chroma .nd { color: #92B492; } /* NameDecorator */
 .chroma .ne { color: #D293A6; } /* NameException */
-.chroma .nf { color: #8FB8D4; } /* NameFunction */
-.chroma .ni { color: #8FB8D4; } /* NameEntity */
+.chroma .nf { color: #8CA9C4; } /* NameFunction */
+.chroma .ni { color: #8CA9C4; } /* NameEntity */
 .chroma .nl { color: #D293A6; } /* NameLabel */
 .chroma .nn { color: #C9C9D1; } /* NameNamespace */
 .chroma .no { color: #7FB0A6; } /* NameConstant */
 .chroma .nt { color: #D293A6; } /* NameTag */
 .chroma .nv { color: #C9C9D1; } /* NameVariable */
 .chroma .nx { color: #B4B4BC; } /* NameOther */
-.chroma .o { color: #8F96E3; } /* Operator */
-.chroma .ow { color: #8F96E3; } /* OperatorWord */
+.chroma .o { color: #A594C6; } /* Operator */
+.chroma .ow { color: #A594C6; } /* OperatorWord */
 .chroma .p { color: #A9A9B2; } /* Punctuation */
 .chroma .s { color: #9CC3A4; } /* LiteralString */
 .chroma .s1 { color: #9CC3A4; } /* LiteralStringSingle */
@@ -710,15 +821,15 @@ dialog header {
 .chroma .sb { color: #9CC3A4; } /* LiteralStringBacktick */
 .chroma .sc { color: #D293A6; } /* LiteralStringChar */
 .chroma .sd { color: #9CC3A4; } /* LiteralStringDoc */
-.chroma .se { color: #8FB8D4; } /* LiteralStringEscape */
+.chroma .se { color: #8CA9C4; } /* LiteralStringEscape */
 .chroma .sh { color: #9CC3A4; } /* LiteralStringHeredoc */
-.chroma .si { color: #8FB8D4; } /* LiteralStringInterpol */
-.chroma .sr { color: #A292C9; } /* LiteralStringRegex */
+.chroma .si { color: #8CA9C4; } /* LiteralStringInterpol */
+.chroma .sr { color: #B3A5D4; } /* LiteralStringRegex */
 .chroma .ss { color: #7FB0A6; } /* LiteralStringSymbol */
 .chroma .sx { color: #9CC3A4; } /* LiteralStringOther */
-.chroma .vc { color: #8FB8D4; } /* NameVariableClass */
-.chroma .vg { color: #8FB8D4; } /* NameVariableGlobal */
-.chroma .vi { color: #8FB8D4; } /* NameVariableInstance */
+.chroma .vc { color: #8CA9C4; } /* NameVariableClass */
+.chroma .vg { color: #8CA9C4; } /* NameVariableGlobal */
+.chroma .vi { color: #8CA9C4; } /* NameVariableInstance */
 .chroma .w { color: #82828E; } /* TextWhitespace */
 
 /* ---------------------------------------------------------------------------
@@ -726,12 +837,12 @@ dialog header {
  * ------------------------------------------------------------------------- */
 .CodeMirror.cm-s-default .cm-property,
 .CodeMirror.cm-s-paper .cm-property {
-  color: #8FB8D4;
+  color: #8CA9C4;
 }
 
 .CodeMirror.cm-s-default .cm-header,
 .CodeMirror.cm-s-paper .cm-header {
-  color: #8289DF;
+  color: #8F7FB4;
 }
 
 .CodeMirror.cm-s-default .cm-quote,
@@ -741,7 +852,7 @@ dialog header {
 
 .CodeMirror.cm-s-default .cm-keyword,
 .CodeMirror.cm-s-paper .cm-keyword {
-  color: #8F96E3;
+  color: #A594C6;
 }
 
 .CodeMirror.cm-s-default .cm-atom,
@@ -751,12 +862,12 @@ dialog header {
 
 .CodeMirror.cm-s-default .cm-number,
 .CodeMirror.cm-s-paper .cm-number {
-  color: #A99BDC;
+  color: #C2A578;
 }
 
 .CodeMirror.cm-s-default .cm-def,
 .CodeMirror.cm-s-paper .cm-def {
-  color: #8FB8D4;
+  color: #8CA9C4;
 }
 
 .CodeMirror.cm-s-default .cm-variable-2,
@@ -766,7 +877,7 @@ dialog header {
 
 .CodeMirror.cm-s-default .cm-variable-3,
 .CodeMirror.cm-s-paper .cm-variable-3 {
-  color: #A99BDC;
+  color: #A594C6;
 }
 
 .CodeMirror.cm-s-default .cm-comment,
@@ -781,19 +892,19 @@ dialog header {
 
 .CodeMirror.cm-s-default .cm-string-2,
 .CodeMirror.cm-s-paper .cm-string-2 {
-  color: #A292C9;
+  color: #B3A5D4;
 }
 
 .CodeMirror.cm-s-default .cm-meta,
 .CodeMirror.cm-s-paper .cm-meta,
 .CodeMirror.cm-s-default .cm-qualifier,
 .CodeMirror.cm-s-paper .cm-qualifier {
-  color: #A99BDC;
+  color: #A594C6;
 }
 
 .CodeMirror.cm-s-default .cm-builtin,
 .CodeMirror.cm-s-paper .cm-builtin {
-  color: #8FB8D4;
+  color: #8CA9C4;
 }
 
 .CodeMirror.cm-s-default .cm-bracket,
@@ -813,17 +924,17 @@ dialog header {
 
 .CodeMirror.cm-s-default .cm-hr,
 .CodeMirror.cm-s-paper .cm-hr {
-  color: #46464E;
+  color: #454549;
 }
 
 .CodeMirror.cm-s-default .cm-url,
 .CodeMirror.cm-s-paper .cm-url {
-  color: #8FB8D4;
+  color: #8CA9C4;
 }
 
 .CodeMirror.cm-s-default .cm-link,
 .CodeMirror.cm-s-paper .cm-link {
-  color: #8FB8D4;
+  color: #8CA9C4;
 }
 
 .CodeMirror.cm-s-default .cm-error,
